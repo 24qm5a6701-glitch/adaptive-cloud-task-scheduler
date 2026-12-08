@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and authentication identity information",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the authenticated user",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user",
+          "maxLength": 150
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Avatar photo URL",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "description": "User role within cloud scheduler",
+          "enum": ["ADMIN", "RESEARCHER", "APPLICATION_USER"]
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": ["email", "role"]
+    },
+    "UserTask": {
+      "title": "UserTask",
+      "description": "Task created by a specific authenticated user",
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "description": "Internal identifier for the computational task",
+          "maxLength": 64
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID",
+          "maxLength": 128
+        },
+        "taskType": {
+          "type": "string",
+          "description": "Workload type",
+          "enum": [
+            "IMAGE_PROCESSING",
+            "VIDEO_PROCESSING",
+            "DOCUMENT_ANALYSIS",
+            "DATA_ANALYTICS",
+            "ML_INFERENCE",
+            "SYNTHETIC_BENCHMARK"
+          ]
+        },
+        "priority": {
+          "type": "number",
+          "description": "Task priority 1 to 10"
+        },
+        "status": {
+          "type": "string",
+          "description": "Lifecycle state",
+          "enum": [
+            "SUBMITTED",
+            "QUEUED",
+            "PROFILING",
+            "PREDICTING",
+            "WAITING_FOR_RESOURCE",
+            "SCHEDULING",
+            "ASSIGNED",
+            "RUNNING",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED"
+          ]
+        },
+        "assignedVmId": {
+          "type": "string",
+          "description": "Assigned VM node identifier",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        }
+      },
+      "required": ["taskId", "userId", "taskType", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile documents stored by user UID"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/UserTask"
+      },
+      "description": "User specific computational tasks subcollection"
+    }
+  }
+}

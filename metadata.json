@@ -1,0 +1,6 @@
+{
+  "name": "AdaptiveAI Cloud Scheduler",
+  "description": "Adaptive AI-Driven Multi-Objective Task Scheduling for Dynamic Application Workloads in Cloud Data Centres to Reduce Execution Delay, Resource Imbalance, Energy and Cost.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

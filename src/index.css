@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+/* ========================================================
+   LIGHT THEME / PURE WHITE BACKGROUND (DEFAULT & STANDARD)
+   ======================================================== */
+
+html,
+body,
+#root {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  min-height: 100vh;
+}
+
+/* Prevent white background bar when login page is active */
+body:has(#login-page-root),
+#root:has(#login-page-root) {
+  background-color: #1b0c20 !important;
+}
+
+/* Prevent browser autofill from creating a white bar inside dark inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: #ffffff !important;
+  transition: background-color 50000s ease-in-out 0s !important;
+  box-shadow: inset 0 0 20px 20px rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Page background, main layout & wrappers */
+html:not(.dark),
+html:not(.dark) body,
+html:not(.dark) #root,
+html:not(.dark) main,
+[data-theme="light"],
+[data-theme="light"] body,
+[data-theme="light"] #root,
+[data-theme="light"] main {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) .bg-slate-950,
+[data-theme="light"] .bg-slate-950 {
+  background-color: #ffffff !important;
+}
+
+html:not(.dark) .bg-slate-950\/90,
+html:not(.dark) .bg-slate-950\/80,
+[data-theme="light"] .bg-slate-950\/90,
+[data-theme="light"] .bg-slate-950\/80 {
+  background-color: #ffffff !important;
+}
+
+/* Sub-panels and table header backgrounds */
+html:not(.dark) .bg-slate-950\/70,
+html:not(.dark) .bg-slate-950\/60,
+html:not(.dark) .bg-slate-950\/50,
+html:not(.dark) .bg-slate-950\/40,
+html:not(.dark) .bg-slate-950\/30,
+[data-theme="light"] .bg-slate-950\/70,
+[data-theme="light"] .bg-slate-950\/60,
+[data-theme="light"] .bg-slate-950\/50,
+[data-theme="light"] .bg-slate-950\/40,
+[data-theme="light"] .bg-slate-950\/30 {
+  background-color: #f8fafc !important;
+}
+
+/* Card and Container Backgrounds: Clean crisp white with subtle elevation */
+html:not(.dark) .bg-slate-900,
+html:not(.dark) .bg-slate-900\/90,
+html:not(.dark) .bg-slate-900\/80,
+html:not(.dark) .bg-slate-900\/70,
+html:not(.dark) .bg-slate-900\/60,
+html:not(.dark) .bg-slate-900\/50,
+html:not(.dark) .bg-slate-900\/40,
+html:not(.dark) .bg-slate-900\/30,
+html:not(.dark) .bg-slate-900\/20,
+html:not(.dark) .bg-slate-900\/10,
+[data-theme="light"] .bg-slate-900,
+[data-theme="light"] .bg-slate-900\/90,
+[data-theme="light"] .bg-slate-900\/80,
+[data-theme="light"] .bg-slate-900\/70,
+[data-theme="light"] .bg-slate-900\/60,
+[data-theme="light"] .bg-slate-900\/50,
+[data-theme="light"] .bg-slate-900\/40,
+[data-theme="light"] .bg-slate-900\/30,
+[data-theme="light"] .bg-slate-900\/20,
+[data-theme="light"] .bg-slate-900\/10 {
+  background-color: #ffffff !important;
+}
+
+/* Secondary Badges and Light Buttons */
+html:not(.dark) .bg-slate-800,
+html:not(.dark) .bg-slate-800\/90,
+html:not(.dark) .bg-slate-800\/80,
+html:not(.dark) .bg-slate-800\/60,
+html:not(.dark) .bg-slate-800\/40,
+[data-theme="light"] .bg-slate-800,
+[data-theme="light"] .bg-slate-800\/90,
+[data-theme="light"] .bg-slate-800\/80,
+[data-theme="light"] .bg-slate-800\/60,
+[data-theme="light"] .bg-slate-800\/40 {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+html:not(.dark) .hover\:bg-slate-800:hover,
+html:not(.dark) .hover\:bg-slate-800\/60:hover,
+html:not(.dark) .hover\:bg-slate-800\/40:hover,
+html:not(.dark) .hover\:bg-slate-800\/30:hover,
+html:not(.dark) .hover\:bg-slate-700:hover,
+[data-theme="light"] .hover\:bg-slate-800:hover,
+[data-theme="light"] .hover\:bg-slate-800\/60:hover,
+[data-theme="light"] .hover\:bg-slate-800\/40:hover,
+[data-theme="light"] .hover\:bg-slate-800\/30:hover,
+[data-theme="light"] .hover\:bg-slate-700:hover {
+  background-color: #f8fafc !important;
+}
+
+/* Crisp Clean Borders in Light Mode */
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-800\/80,
+html:not(.dark) .border-slate-800\/60,
+html:not(.dark) .border-slate-800\/40,
+html:not(.dark) .border-slate-800\/30,
+html:not(.dark) .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]),
+html:not(.dark) .divide-slate-800 > :not([hidden]) ~ :not([hidden]),
+[data-theme="light"] .border-slate-800,
+[data-theme="light"] .border-slate-800\/80,
+[data-theme="light"] .border-slate-800\/60,
+[data-theme="light"] .border-slate-800\/40,
+[data-theme="light"] .border-slate-800\/30,
+[data-theme="light"] .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]),
+[data-theme="light"] .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+html:not(.dark) .border-slate-700,
+html:not(.dark) .border-slate-700\/80,
+html:not(.dark) .border-slate-700\/50,
+[data-theme="light"] .border-slate-700,
+[data-theme="light"] .border-slate-700\/80,
+[data-theme="light"] .border-slate-700\/50 {
+  border-color: #cbd5e1 !important;
+}
+
+/* High Contrast Readable Typography in Light Mode */
+/* Invert text-white ONLY when directly on cards/surfaces that were converted from dark to white */
+html:not(.dark) .bg-slate-900:not(button):not(a):not([class*="bg-indigo"]):not([class*="bg-sky"]):not([class*="bg-emerald"]):not([class*="bg-rose"]):not([class*="bg-amber"]) > .text-white,
+html:not(.dark) .bg-slate-950:not(button):not(a):not([class*="bg-indigo"]):not([class*="bg-sky"]):not([class*="bg-emerald"]):not([class*="bg-rose"]):not([class*="bg-amber"]) > .text-white,
+[data-theme="light"] .bg-slate-900:not(button):not(a):not([class*="bg-indigo"]):not([class*="bg-sky"]):not([class*="bg-emerald"]):not([class*="bg-rose"]):not([class*="bg-amber"]) > .text-white,
+[data-theme="light"] .bg-slate-950:not(button):not(a):not([class*="bg-indigo"]):not([class*="bg-sky"]):not([class*="bg-emerald"]):not([class*="bg-rose"]):not([class*="bg-amber"]) > .text-white {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-slate-200,
+[data-theme="light"] .text-slate-100,
+[data-theme="light"] .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .text-slate-300,
+[data-theme="light"] .text-slate-300 {
+  color: #1e293b !important;
+}
+
+html:not(.dark) .text-slate-400,
+[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .text-slate-500,
+[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+html:not(.dark) .text-slate-600,
+[data-theme="light"] .text-slate-600 {
+  color: #475569 !important;
+}
+
+/* GUARANTEE CRISP WHITE TEXT ON ALL BUTTONS, BADGES, PILLS & COLORED SURFACES */
+button.text-white,
+button .text-white,
+button[class*="bg-indigo"],
+button[class*="bg-indigo"] *,
+button[class*="bg-sky"],
+button[class*="bg-sky"] *,
+button[class*="bg-emerald"],
+button[class*="bg-emerald"] *,
+button[class*="bg-rose"],
+button[class*="bg-rose"] *,
+a.text-white,
+a .text-white,
+.text-white-force,
+.text-white-force *,
+[class*="bg-indigo-600"] .text-white,
+[class*="bg-indigo-600"] > .text-white,
+[class*="bg-indigo-700"] .text-white,
+[class*="bg-indigo-500"] .text-white,
+[class*="bg-emerald-600"] .text-white,
+[class*="bg-emerald-500"] .text-white,
+[class*="bg-rose-600"] .text-white,
+[class*="bg-rose-500"] .text-white,
+[class*="bg-sky-600"] .text-white,
+[class*="bg-sky-500"] .text-white,
+[class*="bg-purple-600"] .text-white,
+[class*="bg-gradient-to"] .text-white,
+[class*="bg-[#4f46e5]"] .text-white,
+[class*="bg-[#4f46e5]"] * {
+  color: #ffffff !important;
+}
+
+/* Form Inputs and Selects in Light Mode */
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea,
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder,
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Accent Badges in Light Mode */
+html:not(.dark) .bg-emerald-500\/10,
+html:not(.dark) .bg-emerald-500\/20,
+html:not(.dark) .bg-emerald-950\/20,
+[data-theme="light"] .bg-emerald-500\/10,
+[data-theme="light"] .bg-emerald-500\/20,
+[data-theme="light"] .bg-emerald-950\/20 {
+  background-color: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+}
+
+html:not(.dark) .bg-sky-500\/10,
+html:not(.dark) .bg-sky-500\/20,
+html:not(.dark) .bg-sky-950\/20,
+html:not(.dark) .bg-sky-950\/30,
+[data-theme="light"] .bg-sky-500\/10,
+[data-theme="light"] .bg-sky-500\/20,
+[data-theme="light"] .bg-sky-950\/20,
+[data-theme="light"] .bg-sky-950\/30 {
+  background-color: #f0f9ff !important;
+  color: #0284c7 !important;
+  border-color: #bae6fd !important;
+}
+
+html:not(.dark) .bg-indigo-500\/10,
+html:not(.dark) .bg-indigo-500\/20,
+html:not(.dark) .bg-indigo-600\/20,
+html:not(.dark) .bg-indigo-950\/20,
+html:not(.dark) .bg-indigo-950\/30,
+[data-theme="light"] .bg-indigo-500\/10,
+[data-theme="light"] .bg-indigo-500\/20,
+[data-theme="light"] .bg-indigo-600\/20,
+[data-theme="light"] .bg-indigo-950\/20,
+[data-theme="light"] .bg-indigo-950\/30 {
+  background-color: #eef2ff !important;
+  color: #4338ca !important;
+  border-color: #c7d2fe !important;
+}
+
+html:not(.dark) .bg-amber-500\/10,
+html:not(.dark) .bg-amber-500\/20,
+html:not(.dark) .bg-amber-950\/20,
+[data-theme="light"] .bg-amber-500\/10,
+[data-theme="light"] .bg-amber-500\/20,
+[data-theme="light"] .bg-amber-950\/20 {
+  background-color: #fffbeb !important;
+  color: #b45309 !important;
+  border-color: #fde68a !important;
+}
+
+html:not(.dark) .bg-rose-500\/10,
+html:not(.dark) .bg-rose-500\/20,
+html:not(.dark) .bg-rose-950\/20,
+[data-theme="light"] .bg-rose-500\/10,
+[data-theme="light"] .bg-rose-500\/20,
+[data-theme="light"] .bg-rose-950\/20 {
+  background-color: #fff1f2 !important;
+  color: #be123c !important;
+  border-color: #fecdd3 !important;
+}
+
+html:not(.dark) .bg-purple-500\/10,
+html:not(.dark) .bg-purple-500\/20,
+[data-theme="light"] .bg-purple-500\/10,
+[data-theme="light"] .bg-purple-500\/20 {
+  background-color: #faf5ff !important;
+  color: #7e22ce !important;
+  border-color: #e9d5ff !important;
+}
+
+/* Card Shadows and Subtle Elevation in Light Mode */
+html:not(.dark) .bg-slate-900,
+html:not(.dark) .bg-slate-900\/80,
+[data-theme="light"] .bg-slate-900,
+[data-theme="light"] .bg-slate-900\/80 {
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05) !important;
+}
+
+/* Recharts Visualization in Light Mode */
+html:not(.dark) .recharts-cartesian-grid line,
+[data-theme="light"] .recharts-cartesian-grid line {
+  stroke: #e2e8f0 !important;
+}
+
+html:not(.dark) .recharts-polar-grid line,
+html:not(.dark) .recharts-polar-grid circle,
+html:not(.dark) .recharts-polar-grid polygon,
+[data-theme="light"] .recharts-polar-grid line,
+[data-theme="light"] .recharts-polar-grid circle,
+[data-theme="light"] .recharts-polar-grid polygon {
+  stroke: #e2e8f0 !important;
+}
+
+html:not(.dark) .recharts-text,
+html:not(.dark) .recharts-polar-angle-axis text,
+html:not(.dark) .recharts-polar-radius-axis text,
+[data-theme="light"] .recharts-text,
+[data-theme="light"] .recharts-polar-angle-axis text,
+[data-theme="light"] .recharts-polar-radius-axis text {
+  fill: #475569 !important;
+}
+
+html:not(.dark) .recharts-default-tooltip,
+[data-theme="light"] .recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+}
+
+/* Custom Scrollbars in Light Mode */
+html:not(.dark) ::-webkit-scrollbar-thumb,
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1 !important;
+  border-radius: 4px;
+}
+
+html:not(.dark) ::-webkit-scrollbar-track,
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #ffffff !important;
+}

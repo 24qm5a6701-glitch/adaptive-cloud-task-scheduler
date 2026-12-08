@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.email is string &&
+             data.email.size() > 0 && data.email.size() <= 150 &&
+             data.role is string &&
+             (data.role == 'ADMIN' || data.role == 'RESEARCHER' || data.role == 'APPLICATION_USER') &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100)) &&
+             (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500));
+    }
+
+    function isValidUserTask(data, userId) {
+      return data.taskId is string && data.taskId.size() <= 64 &&
+             data.userId == userId &&
+             data.taskType is string &&
+             (data.taskType == 'IMAGE_PROCESSING' ||
+              data.taskType == 'VIDEO_PROCESSING' ||
+              data.taskType == 'DOCUMENT_ANALYSIS' ||
+              data.taskType == 'DATA_ANALYTICS' ||
+              data.taskType == 'ML_INFERENCE' ||
+              data.taskType == 'SYNTHETIC_BENCHMARK') &&
+             data.status is string &&
+             (!('priority' in data) || (data.priority is number && data.priority >= 1 && data.priority <= 10)) &&
+             (!('assignedVmId' in data) || (data.assignedVmId is string && data.assignedVmId.size() <= 64));
+    }
+
+    // User profile matching
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(userId) && isValidUserProfile(incoming());
+      allow update: if isOwner(userId) && isValidId(userId) && isValidUserProfile(incoming()) &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt']);
+      allow delete: if false;
+
+      // User tasks subcollection
+      match /tasks/{taskId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(taskId) && isValidUserTask(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(taskId) && isValidUserTask(incoming(), userId) &&
+                      incoming().diff(existing()).affectedKeys().hasOnly(['status', 'assignedVmId', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(taskId);
+      }
+    }
+  }
+}

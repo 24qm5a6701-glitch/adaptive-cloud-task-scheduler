@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: adaptiveai-postgres
+    environment:
+      POSTGRES_USER: clouduser
+      POSTGRES_PASSWORD: cloudpassword
+      POSTGRES_DB: adaptive_scheduler_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clouduser -d adaptive_scheduler_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  adaptiveai-scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: adaptiveai-scheduler-platform
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://clouduser:cloudpassword@postgres:5432/adaptive_scheduler_db
+      JWT_SECRET: adaptive-ai-cloud-scheduler-academic-secret-key-2026
+      SCHEDULER_INTERVAL_MS: 2500
+      MONITOR_INTERVAL_MS: 2000
+      MAX_CANDIDATE_VMS: 5
+      EXECUTION_MODE: SIMULATION
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ML Microservice Container (Optional dedicated Python daemon)
+  ml-service:
+    image: python:3.11-slim
+    container_name: adaptiveai-ml-service
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_TYPE: XGBOOST
+    command: >
+      bash -c "pip install --no-cache-dir fastapi uvicorn scikit-learn xgboost numpy &&
+               python -c 'print(\"ML Prediction Microservice Ready on port 8000\")'"
+    restart: unless-stopped
+
+  # CloudSim Plus Simulation Container (Optional dedicated Java daemon)
+  cloudsim-service:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: adaptiveai-cloudsim-service
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "echo 'CloudSim Plus v8.0.0-compat Simulation Microservice Ready on port 8080'"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
